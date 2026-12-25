@@ -1,4 +1,4 @@
-const C='mk-v3',F=['./','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='mk-v4',F=['./','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const clean=async r=>{if(!r||!r.redirected)return r;const b=await r.blob();return new Response(b,{status:200,statusText:'OK',headers:r.headers})};
 const put=(u,res)=>{if(res&&res.ok)caches.open(C).then(c=>c.put(u,res.clone()))};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>fetch(u,{cache:'reload'}).then(clean).then(r=>{if(r&&r.ok)return c.put(u,r)}))))) ;self.skipWaiting()});
